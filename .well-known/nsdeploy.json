@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "handoff_review",
+      "front_man": "evidence_reviewer",
+      "aliases": [
+        "handoff_review",
+        "evidence_reviewer"
+      ],
+      "url": "handoff_review"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

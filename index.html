@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Review a Jira handoff ZIP and compare attachments with the hashes in its manifest. Your ZIP stays in your browser.">
+    <title>Handoff Evidence</title>
+    <link rel="icon" href="data:,">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="./assistant.css">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to the verifier</a>
+    <header class="top">
+      <a class="brand" href="./" aria-label="Handoff Evidence home"><span class="brand-mark" aria-hidden="true">✓</span> Handoff Evidence</a>
+      <nav aria-label="Sections"><a href="#workspace">Verify</a><a href="#assistant">Ask the reviewer</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title">Check the evidence<br>before you hand it off.</h1>
+          <p>Verify attachment hashes in a Jira handoff ZIP and export a receipt your team can review.</p>
+        </div>
+        <span class="local-label"><span aria-hidden="true"></span> Files stay on this device</span>
+      </section>
+      <section id="workspace" class="workspace" aria-label="Handoff verifier">
+        <aside class="source" aria-labelledby="file-heading">
+          <h2 id="file-heading">Evidence source</h2>
+          <label for="archive" class="file-label">Choose a handoff ZIP</label>
+          <input id="archive" type="file" accept=".zip,application/zip" aria-describedby="archive-limit">
+          <p id="archive-limit" class="secondary">Issue Handoff Pack export, up to 40 MB.</p>
+          <div class="examples">
+            <h3>Try a public example</h3>
+            <button type="button" class="example" data-sample="reference"><span>Reference handoff</span><span aria-hidden="true">↗</span></button>
+            <button type="button" class="example" data-sample="changed"><span>Modified handoff</span><span aria-hidden="true">↗</span></button>
+          </div>
+        </aside>
+        <section class="report" aria-labelledby="report-title">
+          <div class="report-head"><div><h2 id="report-title">Verification report</h2><p id="issue" class="secondary"></p></div><button id="receipt" type="button" disabled>Download receipt <span aria-hidden="true">↓</span></button></div>
+          <p id="state" class="state" role="status">Choose a ZIP or load an example.</p>
+          <div id="results" hidden>
+            <dl class="stats">
+              <div><dt>Attachments</dt><dd id="attachment-count"></dd></div>
+              <div><dt>Verified</dt><dd id="verified-count"></dd></div>
+              <div><dt>Need attention</dt><dd id="attention-count"></dd></div>
+            </dl>
+            <div class="table-wrap"><table><caption class="sr-only">Attachment hash verification</caption><thead><tr><th scope="col">Attachment</th><th scope="col">Verdict</th><th scope="col">Evidence</th></tr></thead><tbody id="attachments"></tbody></table></div>
+            <p class="archive-digest"><span>ZIP SHA-256</span><code id="archive-digest"></code></p>
+            <p class="secondary caveat">A match confirms consistency with the manifest inside this ZIP. Provenance requires independent evidence.</p>
+          </div>
+        </section>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-title">
+        <div class="assistant-intro"><h2 id="assistant-title">Ask the reviewer</h2><p>Use your AI provider to interpret the public sample findings. The agent can read public examples only, and sends your chat and sample results to the provider you choose.</p></div>
+        <p id="assistant-status" class="secondary" role="status">Loading the browser agent…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer><span>Handoff Evidence</span><a href="./agent-manifest.json">Agent network manifest ↗</a></footer>
+  </body>
+</html>

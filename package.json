@@ -1,0 +1,9 @@
+{
+  "name": "handoff-evidence-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve-site.mjs . --port 18766",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

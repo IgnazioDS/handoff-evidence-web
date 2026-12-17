@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "handoff_review",
+  "front_man": "evidence_reviewer",
+  "available": false,
+  "reason": "Static website with a browser action bridge."
+}

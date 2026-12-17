@@ -1,0 +1,43 @@
+{
+  "brand": "Handoff Evidence",
+  "networks": [
+    {
+      "name": "handoff_review",
+      "front_man": "evidence_reviewer",
+      "hocon": "./handoff_review.network.json",
+      "description": "Review SHA-256 findings for the public evidence packs.",
+      "tags": ["handoff", "release-evidence"],
+      "sample_queries": ["What changed in the follow-up sample?", "Verify the reference sample and cite the evidence."]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {"mode": "closed", "deny_origins": [], "note": "The reviewer sends no requests to peer networks. Its read-only bridge exposes only the public samples."},
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "handoff_review",
+    "front_man": "evidence_reviewer",
+    "available": false,
+    "reason": "Static website with a browser action bridge."
+  },
+  "theme": {"primary": "#21634a"},
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{"network": "handoff_review", "front_man": "evidence_reviewer", "aliases": ["handoff_review", "evidence_reviewer"], "url": "handoff_review"}],
+    "imports": [],
+    "link_updates": {"mode": "browser-local"}
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {"version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["review_sample"]}
+}
